@@ -1,25 +1,15 @@
-# main.py
+from js import Response
+from worker import WorkerEntrypoint
+from azul_agi import AzulCore  # deterministic core logic
 
-from fastapi import FastAPI
-from pydantic import BaseModel
-from azul_agi import AzulAGI, LLMBackend, EthicsKernel
+class Azul(WorkerEntrypoint):
+    async def fetch(self, request, env, ctx):
+        url = request.url
 
-app = FastAPI()
+        if "/api" in url:
+            # Execute deterministic logic
+            result = AzulCore.process(request)
+            return Response.json(result, status=200)
 
-kernel = AzulAGI(LLMBackend(), EthicsKernel())
-
-class Query(BaseModel):
-    issue: str
-
-@app.post("/reason")
-def reason(query: Query):
-    result = kernel.reason(query.issue)
-    return {
-        "input": query.issue,
-        "output": result,
-        "audit": kernel.audit_ledger
-    }
-
-@app.get("/")
-def root():
-    return {"message": "Azul AGI is running."}
+        # Explicit fallback for everything else
+        return Response.json({"error": "Route not matched"}, status=404)
