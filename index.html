@@ -166,3 +166,17 @@
   </footer>
 </body>
 </html>
+<div id="status">Loading...</div>
+
+<script>
+  async function updateStatus() {
+    try {
+      const response = await fetch('/api');
+      const data = await response.json();
+      document.getElementById('status').textContent = data.data;
+    } catch (e) {
+      document.getElementById('status').textContent = "Failed to load.";
+    }
+  }
+  updateStatus();
+</script>
