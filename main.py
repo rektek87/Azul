@@ -1,9 +1,15 @@
 from js import Response
 from worker import WorkerEntrypoint
-from azul_agi import main
+from azul_agi import AzulCore  # deterministic core logic
+
 class Azul(WorkerEntrypoint):
     async def fetch(self, request, env, ctx):
-        # Handle your specific API path
-        if "/api" in request.url:
-            return Response.json({"status": "active", "data": "Azul system operational"})
-        return Response.json({"error": "Not Found"}, status=404)
+        url = request.url
+
+        if "/api" in url:
+            # Execute deterministic logic
+            result = AzulCore.process(request)
+            return Response.json(result, status=200)
+
+        # Explicit fallback for everything else
+        return Response.json({"error": "Route not matched"}, status=404)
