@@ -1,6 +1,6 @@
 from js import Response
 from worker import WorkerEntrypoint
-
+from azul_agi import main
 class Azul(WorkerEntrypoint):
     async def fetch(self, request, env, ctx):
         # Handle your specific API path
