@@ -1,11 +1,12 @@
-If it isn't listed, simply add it to the file. Tap the pencil icon to edit, replace the contents with this, and commit:
-  "name": "azulw",
-  "compatibility_date": "2026-11-27",
+{
+  "name":: "azulw",
+  "compatibility_date":
+  "2026-11-27",
   "main": "main.py",
-  "assets": {
+  "assets":
+  {
     "directory": "./"
   },
-  "run_worker_first": true
+  "run_worker_first":
+  true
 }
-
-This ensures requests for /api hit your Python script instead of returning a 404.
